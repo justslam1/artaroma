@@ -98,7 +98,6 @@ const SPOTLIGHT_SLIDES = [
     badge: 'B2B SIGNATURE',
     title: 'ARTAROMA FINE FRAGRANCE CONCENTRATE',
     subtitle: 'Cologne · Eau De Perfume (EDP) · Eau De Toilette (EDT)',
-    cta: 'Masuk ke Katalog',
     image: '/images/landing/hero-banner.jpg',
     cardImage: '/images/landing/cat-fine-fragrance.jpg',
   },
@@ -106,7 +105,6 @@ const SPOTLIGHT_SLIDES = [
     badge: 'INDUSTRIAL GRADE',
     title: 'LAUNDRY & FABRIC CARE SERIES',
     subtitle: 'Softener · Sabun Cuci · Parfum Laundry Tahan Lama',
-    cta: 'Akses Harga Grosir',
     image: '/images/landing/cat-laundry.jpg',
     cardImage: '/images/landing/cat-laundry.jpg',
   },
@@ -114,7 +112,6 @@ const SPOTLIGHT_SLIDES = [
     badge: 'CARE & HOME',
     title: 'PERSONAL CARE & HOUSEHOLD ESSENCE',
     subtitle: 'Shampo · Sabun · Kosmetik · Pembersih Rumah Tangga',
-    cta: 'Masuk ke Portal',
     image: '/images/landing/cat-household.jpg',
     cardImage: '/images/landing/cat-personal-care.jpg',
   },
@@ -347,19 +344,12 @@ export default function HomePage() {
             >
               Warehouse &amp; Partner
             </a>
-            <div className="pt-2 flex items-center gap-3">
-              <Link
-                href="/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 text-center bg-[#1A1A1A] text-white py-3 text-xs uppercase tracking-widest font-medium"
-              >
-                Masuk Portal
-              </Link>
+            <div className="pt-2">
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 text-center border border-[#1A1A1A] text-[#1A1A1A] py-3 text-xs uppercase tracking-widest font-medium"
+                className="block w-full text-center border border-[#1A1A1A] text-[#1A1A1A] py-3 text-xs uppercase tracking-widest font-medium"
               >
                 WhatsApp CS
               </a>
@@ -414,12 +404,6 @@ export default function HomePage() {
               >
                 Explore More
               </a>
-              <Link
-                href="/login"
-                className="inline-flex items-center justify-center bg-white hover:bg-neutral-100 text-[#1A1A1A] text-xs font-medium tracking-[0.14em] uppercase px-8 py-3.5 transition-all"
-              >
-                Masuk Portal
-              </Link>
             </div>
           </div>
         </div>
@@ -576,13 +560,6 @@ export default function HomePage() {
                 {activeSlide.subtitle}
               </div>
             </div>
-
-            <Link
-              href="/login"
-              className="w-full inline-flex items-center justify-center bg-white/15 hover:bg-white hover:text-[#1A1A1A] backdrop-blur-md border border-white/40 text-white text-xs tracking-[0.14em] uppercase py-3.5 transition-all"
-            >
-              {activeSlide.cta}
-            </Link>
           </div>
         </div>
 
@@ -696,13 +673,6 @@ export default function HomePage() {
               </div>
 
               <div className="pt-4 space-y-1">
-                <Link
-                  href="/login"
-                  className="group flex items-center justify-between py-4 border-b border-[#1A1A1A]/25 hover:border-[#1A1A1A] text-sm font-normal text-[#1A1A1A] transition-colors"
-                >
-                  <span>Masuk ke Portal Mitra B2B</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
                 <a
                   href={whatsappHref}
                   target="_blank"
@@ -758,14 +728,6 @@ export default function HomePage() {
                     >
                       WhatsApp CS
                     </a>
-                  </li>
-                  <li>
-                    <Link
-                      href="/login"
-                      className="hover:text-white transition-colors"
-                    >
-                      Portal Mitra B2B
-                    </Link>
                   </li>
                   <li>
                     <a
