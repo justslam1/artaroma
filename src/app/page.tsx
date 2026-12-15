@@ -145,8 +145,10 @@ export default function HomePage() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [spotlightIndex, setSpotlightIndex] = useState(0);
+  const [activeSection, setActiveSection] = useState<string>('');
 
   const carouselRef = useRef<HTMLDivElement>(null);
+  const scrollAnimRef = useRef<number | null>(null);
 
   useEffect(() => {
     fetch('/api/company-settings', { cache: 'no-store' })
@@ -170,13 +172,112 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
+    const sectionIds = ['collection', 'universe', 'dive-deeper', 'partner'];
+
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      const scrollY = window.scrollY;
+      setIsScrolled(scrollY > 40);
+
+      // Determine active section based on viewport position below 80px navbar
+      const threshold = 160;
+      let current = '';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= threshold) {
+            current = id;
+          }
+        }
+      }
+      setActiveSection(current);
     };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (scrollAnimRef.current !== null) {
+        cancelAnimationFrame(scrollAnimRef.current);
+      }
+    };
   }, []);
+
+  const handleGlideScroll = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    targetId: string
+  ) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+
+    const navbarOffset = 80;
+    let targetY = 0;
+
+    if (targetId !== 'top') {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      targetY = Math.max(
+        0,
+        el.getBoundingClientRect().top + window.scrollY - navbarOffset
+      );
+    }
+
+    if (scrollAnimRef.current !== null) {
+      cancelAnimationFrame(scrollAnimRef.current);
+      scrollAnimRef.current = null;
+    }
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      window.scrollTo(0, targetY);
+      return;
+    }
+
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+    if (Math.abs(distance) < 2) return;
+
+    const duration = Math.min(850, Math.max(600, Math.abs(distance) * 0.45));
+    const startTime = performance.now();
+
+    const cancelOnUserInput = () => {
+      if (scrollAnimRef.current !== null) {
+        cancelAnimationFrame(scrollAnimRef.current);
+        scrollAnimRef.current = null;
+      }
+      cleanupListeners();
+    };
+
+    const cleanupListeners = () => {
+      window.removeEventListener('wheel', cancelOnUserInput);
+      window.removeEventListener('touchstart', cancelOnUserInput);
+    };
+
+    window.addEventListener('wheel', cancelOnUserInput, { passive: true });
+    window.addEventListener('touchstart', cancelOnUserInput, { passive: true });
+
+    const easeInOutCubic = (t: number) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = easeInOutCubic(progress);
+      window.scrollTo(0, startY + distance * eased);
+
+      if (progress < 1) {
+        scrollAnimRef.current = requestAnimationFrame(step);
+      } else {
+        scrollAnimRef.current = null;
+        cleanupListeners();
+      }
+    };
+
+    scrollAnimRef.current = requestAnimationFrame(step);
+  };
 
   const scrollCarousel = (dir: 'left' | 'right') => {
     if (!carouselRef.current) return;
@@ -255,6 +356,7 @@ export default function HomePage() {
           {/* Brand Wordmark */}
           <a
             href="#top"
+            onClick={(e) => handleGlideScroll(e, 'top')}
             className="flex items-center gap-3 tracking-[0.22em] font-semibold text-base sm:text-lg uppercase"
           >
             <span>ARTAROMA</span>
@@ -262,30 +364,31 @@ export default function HomePage() {
 
           {/* Center Single-Row Navigation */}
           <nav className="hidden md:flex items-center gap-9 text-[13px] font-normal tracking-wide">
-            <a
-              href="#collection"
-              className="hover:opacity-65 transition-opacity"
-            >
-              Collection
-            </a>
-            <a
-              href="#universe"
-              className="hover:opacity-65 transition-opacity"
-            >
-              Universe
-            </a>
-            <a
-              href="#dive-deeper"
-              className="hover:opacity-65 transition-opacity"
-            >
-              Dive Deeper
-            </a>
-            <a
-              href="#partner"
-              className="hover:opacity-65 transition-opacity"
-            >
-              Warehouse &amp; Partner
-            </a>
+            {[
+              { id: 'collection', label: 'Collection' },
+              { id: 'universe', label: 'Universe' },
+              { id: 'dive-deeper', label: 'Dive Deeper' },
+              { id: 'partner', label: 'Warehouse & Partner' },
+            ].map((nav) => {
+              const isActive = activeSection === nav.id;
+              return (
+                <a
+                  key={nav.id}
+                  href={`#${nav.id}`}
+                  onClick={(e) => handleGlideScroll(e, nav.id)}
+                  className={`relative py-1 transition-opacity ${
+                    isActive ? 'opacity-100 font-medium' : 'hover:opacity-65'
+                  }`}
+                >
+                  <span>{nav.label}</span>
+                  <span
+                    className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] transition-all duration-300 origin-left ${
+                      solidHeader ? 'bg-[#1A1A1A]' : 'bg-white'
+                    } ${isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'}`}
+                  />
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Utility Cluster */}
@@ -316,34 +419,31 @@ export default function HomePage() {
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
           <div className="md:hidden bg-white text-[#1A1A1A] border-t border-neutral-200 px-6 py-6 space-y-4 text-sm">
-            <a
-              href="#collection"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-1.5 border-b border-neutral-100"
-            >
-              Collection
-            </a>
-            <a
-              href="#universe"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-1.5 border-b border-neutral-100"
-            >
-              Universe
-            </a>
-            <a
-              href="#dive-deeper"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-1.5 border-b border-neutral-100"
-            >
-              Dive Deeper
-            </a>
-            <a
-              href="#partner"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block py-1.5 border-b border-neutral-100"
-            >
-              Warehouse &amp; Partner
-            </a>
+            {[
+              { id: 'collection', label: 'Collection' },
+              { id: 'universe', label: 'Universe' },
+              { id: 'dive-deeper', label: 'Dive Deeper' },
+              { id: 'partner', label: 'Warehouse & Partner' },
+            ].map((nav) => {
+              const isActive = activeSection === nav.id;
+              return (
+                <a
+                  key={nav.id}
+                  href={`#${nav.id}`}
+                  onClick={(e) => handleGlideScroll(e, nav.id)}
+                  className={`flex items-center justify-between py-1.5 border-b ${
+                    isActive
+                      ? 'border-[#1A1A1A] font-medium text-[#1A1A1A]'
+                      : 'border-neutral-100 text-neutral-600'
+                  }`}
+                >
+                  <span>{nav.label}</span>
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#1A1A1A]" />
+                  )}
+                </a>
+              );
+            })}
             <div className="pt-2">
               <a
                 href={whatsappHref}
@@ -400,6 +500,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-3.5 pt-3">
               <a
                 href="#universe"
+                onClick={(e) => handleGlideScroll(e, 'universe')}
                 className="inline-flex items-center justify-center bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/35 text-white text-xs tracking-[0.14em] uppercase px-8 py-3.5 transition-all"
               >
                 Explore More
@@ -750,6 +851,7 @@ export default function HomePage() {
                   <li>
                     <a
                       href="#universe"
+                      onClick={(e) => handleGlideScroll(e, 'universe')}
                       className="hover:text-white transition-colors"
                     >
                       Personal Care
@@ -758,6 +860,7 @@ export default function HomePage() {
                   <li>
                     <a
                       href="#universe"
+                      onClick={(e) => handleGlideScroll(e, 'universe')}
                       className="hover:text-white transition-colors"
                     >
                       Laundry
@@ -766,6 +869,7 @@ export default function HomePage() {
                   <li>
                     <a
                       href="#universe"
+                      onClick={(e) => handleGlideScroll(e, 'universe')}
                       className="hover:text-white transition-colors"
                     >
                       Fine Fragrance
@@ -774,6 +878,7 @@ export default function HomePage() {
                   <li>
                     <a
                       href="#universe"
+                      onClick={(e) => handleGlideScroll(e, 'universe')}
                       className="hover:text-white transition-colors"
                     >
                       Household
@@ -790,6 +895,7 @@ export default function HomePage() {
                   <li>
                     <a
                       href="#dive-deeper"
+                      onClick={(e) => handleGlideScroll(e, 'dive-deeper')}
                       className="hover:text-white transition-colors"
                     >
                       Standar FEFO
@@ -798,6 +904,7 @@ export default function HomePage() {
                   <li>
                     <a
                       href="#partner"
+                      onClick={(e) => handleGlideScroll(e, 'partner')}
                       className="hover:text-white transition-colors"
                     >
                       Gudang Semarang
@@ -806,6 +913,7 @@ export default function HomePage() {
                   <li>
                     <a
                       href="#collection"
+                      onClick={(e) => handleGlideScroll(e, 'collection')}
                       className="hover:text-white transition-colors"
                     >
                       Katalog B2B
