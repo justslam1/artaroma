@@ -4,8 +4,8 @@
   "description": "B2B Fragrance Oil Supplier & Management Hub",
   "start_url": "/admin",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#1d4ed8",
+  "background_color": "#1A1A1A",
+  "theme_color": "#1A1A1A",
   "orientation": "portrait-primary",
   "icons": [
     {
