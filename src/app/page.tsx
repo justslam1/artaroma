@@ -20,23 +20,9 @@ const COLLECTION_ITEMS = [
     image: '/images/landing/cat-personal-care.jpg',
   },
   {
-    category: 'PERSONAL CARE',
-    application: 'Sabun Mandi · Kosmetik',
-    title: 'Velvet Musk & Floral',
-    meta: 'B2B Grosir · Login untuk Harga',
-    image: '/images/landing/cat-personal-care.jpg',
-  },
-  {
     category: 'LAUNDRY',
     application: 'Parfum Laundry',
     title: 'Fresh Linen Concentrate',
-    meta: 'B2B Grosir · Login untuk Harga',
-    image: '/images/landing/cat-laundry.jpg',
-  },
-  {
-    category: 'LAUNDRY',
-    application: 'Softener · Sabun Cuci',
-    title: 'Pure Cotton & Blossom',
     meta: 'B2B Grosir · Login untuk Harga',
     image: '/images/landing/cat-laundry.jpg',
   },
@@ -48,18 +34,32 @@ const COLLECTION_ITEMS = [
     image: '/images/landing/cat-fine-fragrance.jpg',
   },
   {
-    category: 'FINE FRAGRANCE',
-    application: 'Eau De Toilette (EDT) · Cologne',
-    title: 'Citrus Bergamot & Cedar',
-    meta: 'B2B Grosir · Login untuk Harga',
-    image: '/images/landing/cat-fine-fragrance.jpg',
-  },
-  {
     category: 'HOUSEHOLD',
     application: 'Pembersih Lantai · Karbol',
     title: 'Eucalyptus Pine Reserve',
     meta: 'B2B Grosir · Login untuk Harga',
     image: '/images/landing/cat-household.jpg',
+  },
+  {
+    category: 'PERSONAL CARE',
+    application: 'Sabun Mandi · Kosmetik',
+    title: 'Velvet Musk & Floral',
+    meta: 'B2B Grosir · Login untuk Harga',
+    image: '/images/landing/cat-personal-care.jpg',
+  },
+  {
+    category: 'LAUNDRY',
+    application: 'Softener · Sabun Cuci',
+    title: 'Pure Cotton & Blossom',
+    meta: 'B2B Grosir · Login untuk Harga',
+    image: '/images/landing/cat-laundry.jpg',
+  },
+  {
+    category: 'FINE FRAGRANCE',
+    application: 'Eau De Toilette (EDT) · Cologne',
+    title: 'Citrus Bergamot & Cedar',
+    meta: 'B2B Grosir · Login untuk Harga',
+    image: '/images/landing/cat-fine-fragrance.jpg',
   },
   {
     category: 'HOUSEHOLD',
@@ -74,22 +74,22 @@ const UNIVERSE_CATEGORIES = [
   {
     title: 'Personal Care',
     items: 'Shampo, Sabun mandi, Kosmetik.',
-    image: '/images/landing/cat-personal-care.jpg',
+    image: '/images/landing/universe-personal-care.jpg',
   },
   {
     title: 'Laundry',
     items: 'Softener, Sabun Cuci, Parfum Laundry.',
-    image: '/images/landing/cat-laundry.jpg',
+    image: '/images/landing/universe-laundry.jpg',
   },
   {
     title: 'Fine Fragrance',
     items: 'Cologne, Eau De Perfume (EDP), Eau De Toilette (EDT).',
-    image: '/images/landing/cat-fine-fragrance.jpg',
+    image: '/images/landing/universe-fine-fragrance.jpg',
   },
   {
     title: 'Household',
     items: 'Pembersih lantai, Shampo mobil, Pembersih kaca, Cuci piring, Karbol.',
-    image: '/images/landing/cat-household.jpg',
+    image: '/images/landing/universe-household.jpg',
   },
 ];
 
