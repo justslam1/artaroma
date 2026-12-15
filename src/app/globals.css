@@ -92,6 +92,8 @@ html.artaroma-high-contrast .border-gray-100 {
 
 /* Dynamic Primary Brand Color Overrides across all pages */
 @theme {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --color-blue-50: var(--artaroma-primary-light, #eff6ff);
   --color-blue-600: var(--artaroma-primary, #1d4ed8);
   --color-blue-700: var(--artaroma-primary, #1d4ed8);
