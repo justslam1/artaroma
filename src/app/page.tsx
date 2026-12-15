@@ -391,13 +391,13 @@ export default function HomePage() {
 
             <h1 className="text-white leading-[1.08]">
               <span className="font-serif font-normal text-4xl sm:text-5xl lg:text-6xl">
-                Fragrance Crafted{' '}
+                Hadirkan Wangi{' '}
               </span>
               <span className="font-serif italic font-normal text-4xl sm:text-5xl lg:text-6xl text-white/85">
-                for
+                yang
               </span>
               <span className="block font-sans font-semibold uppercase tracking-[0.06em] text-4xl sm:text-5xl lg:text-6xl mt-2">
-                YOUR BRAND
+                SELALU DIINGAT
               </span>
             </h1>
 
